@@ -18,11 +18,10 @@ Reggex uses .NET's `System.Text.RegularExpressions` engine. Pattern syntax and b
 
 ## Download
 
-Download the latest self-contained build for Windows x64, Linux x64, or macOS ARM64 from [GitHub Releases](https://github.com/beppel/Reggex/releases/latest). Packages include the .NET runtime; Linux still requires the native libraries needed by the desktop environment.
+Download the latest self-contained build for Windows x64 or Linux x64 from [GitHub Releases](https://github.com/beppel/Reggex/releases/latest). Packages include the .NET runtime; Linux still requires the native libraries needed by the desktop environment.
 
 - Windows x64: `Reggex-win-x64.zip`
 - Linux x64: `Reggex-linux-x64.tar.gz`
-- macOS ARM64: `Reggex-osx-arm64.tar.gz`
 
 Each release also includes `SHA256SUMS.txt` to verify the downloads.
 

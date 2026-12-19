@@ -36,9 +36,6 @@ jobs:
           - os: ubuntu-latest
             rid: linux-x64
             archive: tar.gz
-          - os: macos-latest
-            rid: osx-arm64
-            archive: tar.gz
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -80,19 +77,6 @@ jobs:
           if [ "$status" -ne 124 ]; then
             echo "App smoke test exited unexpectedly with status $status."
             exit "$status"
-          fi
-      - name: Smoke test macOS app
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          ./publish/Reggex.Desktop > app-smoke.log 2>&1 &
-          app_pid=$!
-          trap 'kill "$app_pid" 2>/dev/null || true; wait "$app_pid" 2>/dev/null || true' EXIT
-          sleep 15
-          if ! kill -0 "$app_pid" 2>/dev/null; then
-            cat app-smoke.log
-            echo "App exited before the smoke-test window elapsed."
-            exit 1
           fi
       - name: Package Windows build
         if: runner.os == 'Windows'
